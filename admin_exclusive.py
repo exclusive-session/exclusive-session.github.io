@@ -1,75 +1,71 @@
 import customtkinter as ctk
-import os, re, shutil, webbrowser
+import os, shutil, webbrowser
+from PIL import Image
 
-ctk.set_appearance_mode("Dark")
+ctk.set_appearance_mode("Light")
 
-class ExclusiveManager(ctk.CTk):
+class ExclusiveElite(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("EXCLUSIVE MANAGER V.I.P.")
-        self.geometry("1100x750")
-        self.configure(fg_color="#0f0f0f")
+        self.geometry("1100x800")
+        self.configure(fg_color="#FFFFF0")
 
-        # --- SIDEBAR ---
-        self.sidebar = ctk.CTkFrame(self, width=220, corner_radius=0, fg_color="#001a33")
+        self.sidebar = ctk.CTkFrame(self, width=250, corner_radius=0, fg_color="#4D0000")
         self.sidebar.pack(side="left", fill="y")
 
-        self.logo = ctk.CTkLabel(self.sidebar, text="EXCLUSIVE\nSESSION", font=("Georgia", 24, "bold"), text_color="#d4af37")
-        self.logo.pack(pady=40)
+        try:
+            img_path = os.path.expanduser("~/mi-web-libros/logo.png")
+            logo_img = ctk.CTkImage(light_image=Image.open(img_path), size=(180, 180))
+            self.logo_lbl = ctk.CTkLabel(self.sidebar, image=logo_img, text="")
+            self.logo_lbl.pack(pady=30)
+        except:
+            ctk.CTkLabel(self.sidebar, text="EXCLUSIVE\nSESSION", font=("Serif", 28, "bold"), text_color="#d4af37").pack(pady=50)
 
-        self.menu_btn("🌐 VIEW WEBSITE", self.ver_web)
-        self.menu_btn("📊 DASHBOARD", None)
-        self.menu_btn("✒️ ARTISTS", None)
-        self.menu_btn("📷 GALLERY", self.subir_fotos)
-        self.menu_btn("🛒 STORE", None)
-        self.menu_btn("⚙️ SETTINGS", None)
+        self.menu_btn("🌐 VER SITIO WEB", self.ver_web)
+        self.menu_btn("🖼️ GESTIONAR GALERÍA", self.subir_fotos)
+        self.menu_btn("⚙️ CONFIGURACIÓN", None)
 
-        # --- MAIN PANEL ---
-        self.main_frame = ctk.CTkScrollableFrame(self, fg_color="#1a1a1a", corner_radius=15)
-        self.main_frame.pack(side="right", expand=True, fill="both", padx=20, pady=20)
+        self.main = ctk.CTkFrame(self, fg_color="transparent")
+        self.main.pack(side="right", expand=True, fill="both", padx=40, pady=40)
 
-        self.header = ctk.CTkLabel(self.main_frame, text="SISTEMA DE GESTIÓN ROBUSTO", font=("Arial", 28, "bold"), text_color="#ff9900")
-        self.header.pack(pady=20)
+        ctk.CTkLabel(self.main, text="PANEL DE CONTROL ELITE", font=("Georgia", 35, "bold"), text_color="#4D0000").pack(pady=(0,30))
 
-        self.promo = self.create_input("📣 TEXTO DE PROMOCIÓN", "Ej: 50% en Piercings...")
-        self.artistas = self.create_input("🎨 LISTA DE ARTISTAS", "Ej: Carlos Ruiz, Elena Ink...")
-        self.tienda = self.create_input("🛒 PRODUCTOS TIENDA", "Ej: Crema Aftercare 5...")
+        self.promo = self.create_input("📣 PROMOCIÓN DE LUJO", "Ej: Experiencia Black & Gold")
+        self.staff = self.create_input("👥 STAFF SELECCIONADO", "Nombres de artistas...")
 
-        self.btn_subir = ctk.CTkButton(self.main_frame, text="🚀 SUBIR TRABAJOS A GALERÍA", fg_color="#1f4e78", height=50, font=("Arial", 16, "bold"), command=self.subir_fotos)
-        self.btn_subir.pack(pady=10, fill="x", padx=100)
+        self.btn_subir = ctk.CTkButton(self.main, text="AÑADIR A GALERÍA", fg_color="#d4af37", text_color="#4D0000", hover_color="#b8932f", height=50, font=("Arial", 16, "bold"), command=self.subir_fotos)
+        self.btn_subir.pack(pady=10, fill="x")
 
-        self.btn_cloud = ctk.CTkButton(self.main_frame, text="🔥 PUBLISH TO CLOUD", fg_color="#d35400", height=60, font=("Arial", 20, "bold"), corner_radius=30, command=self.publicar)
-        self.btn_cloud.pack(pady=30, fill="x", padx=80)
+        self.btn_cloud = ctk.CTkButton(self.main, text="🚀 PUBLICAR EN LA NUBE", fg_color="#4D0000", text_color="#d4af37", hover_color="#700000", height=70, font=("Arial", 22, "bold"), command=self.publicar)
+        self.btn_cloud.pack(pady=20, fill="x")
 
-        self.status = ctk.CTkLabel(self.main_frame, text="SYSTEM READY", text_color="#2ecc71", font=("Arial", 14, "bold"))
-        self.status.pack(pady=10)
+        self.status = ctk.CTkLabel(self.main, text="SISTEMA LISTO", text_color="#4D0000", font=("Arial", 12, "bold"))
+        self.status.pack(pady=20)
 
     def menu_btn(self, text, command):
-        btn = ctk.CTkButton(self.sidebar, text=text, fg_color="transparent", border_width=1, border_color="#1f4e78", anchor="w", height=45, hover_color="#1f4e78", command=command)
-        btn.pack(pady=5, padx=15, fill="x")
+        btn = ctk.CTkButton(self.sidebar, text=text, fg_color="transparent", border_width=1, border_color="#d4af37", text_color="#d4af37", hover_color="#700000", height=50, command=command)
+        btn.pack(pady=10, padx=20, fill="x")
 
     def create_input(self, label, placeholder):
-        ctk.CTkLabel(self.main_frame, text=label, font=("Arial", 14, "bold"), text_color="#ffffff").pack(pady=(20,5))
-        entry = ctk.CTkEntry(self.main_frame, placeholder_text=placeholder, width=600, height=40, fg_color="#2d2d2d", border_color="#444")
-        entry.pack(pady=5)
+        ctk.CTkLabel(self.main, text=label, font=("Arial", 14, "bold"), text_color="#4D0000").pack(anchor="w")
+        entry = ctk.CTkEntry(self.main, placeholder_text=placeholder, width=600, height=45, fg_color="white", border_color="#d4af37")
+        entry.pack(pady=(5, 20), fill="x")
         return entry
 
     def ver_web(self): webbrowser.open("https://exclusive-session.github.io")
-
+    
     def subir_fotos(self):
         files = ctk.filedialog.askopenfilenames()
         if files:
-            dest = os.path.expanduser("~/mi-web-libros/fotos/")
-            os.makedirs(dest, exist_ok=True)
-            for f in files: shutil.copy(f, dest)
-            self.status.configure(text=f"✅ {len(files)} IMÁGENES LISTAS", text_color="#3498db")
+            for f in files: shutil.copy(f, os.path.expanduser("~/mi-web-libros/fotos/"))
+            self.status.configure(text=f"✅ {len(files)} IMÁGENES PREPARADAS", text_color="blue")
 
     def publicar(self):
-        self.status.configure(text="UPLOADING TO CLOUD...", text_color="#f1c40f")
+        self.status.configure(text="SINCRO... ESPERE", text_color="orange")
         self.update()
-        os.system("cd ~/mi-web-libros/ && git add . && git commit -m 'Professional UI Update' && git push origin main")
-        self.status.configure(text="SYSTEM READY - SYNC COMPLETE", text_color="#2ecc71")
+        os.system("cd ~/mi-web-libros/ && git add . && git commit -m 'Elite Style' && git push origin main")
+        self.status.configure(text="✅ PUBLICADO CORRECTAMENTE", text_color="green")
 
 if __name__ == "__main__":
-    app = ExclusiveManager()
-    app.mainloop()
+    ExclusiveElite().mainloop()
