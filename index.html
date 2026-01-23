@@ -39,12 +39,19 @@
             <p style="font-size: 1.2rem;">📍 <strong>Dirección:</strong> 895 Fairmont Pl, Bronx, NY 10460, EE.UU.</p>
         </div>
 
-<h2 class="section-title">Galería de Trabajos</h2><div id="galeria-fotos" class="row g-3 px-4 mb-5"></div>
-        <h2 id="videos" class="section-title">Nuestros Trabajos</h2>
-        <div class="row">
-            <div class="col-md-6 mb-4">
-                <div class="card-custom text-center">
-                    <p class="text-muted small"><div id="video1"><iframe width="100%" height="315" src="https://www.youtube.com/embed/<iframe width="560" height="315" src="https://www.youtube.com/embed/mnd7sFt5c3A?si=dyRQNeQt3v_ULSxa" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>" frameborder="0" allowfullscreen></iframe></div></p>
+<div id="galeria-fotos" class="row g-3 px-4 mb-5"></div>
+<script>
+const galeria = document.getElementById("galeria-fotos");
+fetch("https://api.github.com/repos/exclusive-session/exclusive-session.github.io/contents/fotos")
+  .then(res => res.json())
+  .then(data => {
+    data.forEach(file => {
+      if(file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) {
+        galeria.innerHTML += `<div class="col-6 col-md-3"><div class="card-custom p-1"><img src="fotos/${file.name}" class="img-fluid" style="height:250px; width:100%; object-fit:cover; border-radius:15px; border: 2px solid #d4af37;"></div></div>`;
+      }
+    });
+  });
+</script>
                 </div>
             </div>
             <div class="col-md-6 mb-4">
@@ -139,6 +146,3 @@
         CHAT V.I.P / COTIZAR 📲
     </a>
 
-<script>const listaFotos = ["foto1.jpg", "foto2.jpg"]; const contenedor = document.getElementById("galeria-fotos"); listaFotos.forEach(foto => { contenedor.innerHTML += `<div class="col-6 col-md-3"><div class="card-custom p-1"><img src="fotos/${foto}" class="img-fluid" style="height:200px; width:100%; object-fit:cover;"></div></div>`; });</script>
-</body>
-</html>
