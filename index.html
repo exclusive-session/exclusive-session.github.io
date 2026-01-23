@@ -3,41 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exclusive Session | Luxury Tattoo Studio</title>
+    <title>Exclusive Session | Studio Elite</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --marfil: #FFFFF0; --vinotinto: #4D0000; --dorado: #d4af37; }
-        body { background-color: var(--marfil); font-family: 'Montserrat', sans-serif; color: var(--vinotinto); margin: 0; }
-        .navbar { background: var(--vinotinto); border-bottom: 3px solid var(--dorado); padding: 20px; text-align: center; }
+        :root { --platinum: #E2E8F0; --champagne: #D4AF37; --zafiro: #1A365D; --white: #FFFFFF; }
+        body { background-color: var(--white); font-family: 'Montserrat', sans-serif; color: #2D3748; }
+        
+        /* Navbar de Lujo */
+        .navbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 2px solid var(--platinum); }
+        .nav-link { color: var(--zafiro) !important; font-weight: 600; letter-spacing: 1px; }
+
+        /* Hero Section */
         .hero { 
-            background: linear-gradient(rgba(77,0,0,0.7), rgba(77,0,0,0.7)), url('https://images.unsplash.com/photo-1598331668826-20cecc596b86?q=80&w=2000'); 
-            background-size: cover; background-position: center; height: 500px; 
-            display: flex; align-items: center; justify-content: center; border-bottom: 5px solid var(--dorado); 
+            background: linear-gradient(rgba(26,54,93,0.4), rgba(26,54,93,0.4)), url('https://images.unsplash.com/photo-1590247813693-5541d1c609fd?q=80&w=2000');
+            height: 70vh; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white;
         }
-        .hero h1 { font-family: 'Cinzel', serif; font-size: 5rem; color: var(--dorado); text-shadow: 3px 3px 15px rgba(0,0,0,0.6); margin: 0; }
-        .section-title { font-family: 'Cinzel', serif; font-size: 2.5rem; border-bottom: 2px solid var(--dorado); display: inline-block; padding-bottom: 10px; margin-top: 50px; }
-        .gallery-item { border: 2px solid var(--dorado); padding: 10px; background: white; transition: 0.3s; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-        .gallery-item:hover { transform: translateY(-10px); border-color: var(--vinotinto); }
+        .hero h1 { font-family: 'Cinzel', serif; font-size: 5rem; font-weight: 700; text-shadow: 2px 2px 20px rgba(0,0,0,0.5); }
+
+        /* Secciones */
+        .section-title { font-family: 'Cinzel', serif; font-size: 2.5rem; color: var(--zafiro); margin-bottom: 50px; position: relative; }
+        .section-title::after { content: ''; width: 80px; height: 3px; background: var(--champagne); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* Botón WhatsApp Flotante */
+        .ws-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; transition: 0.3s; text-decoration: none; }
+        .ws-float:hover { transform: scale(1.1); color: white; }
+
+        .btn-elite { background: var(--zafiro); color: white; border-radius: 0; padding: 15px 40px; font-weight: bold; border: 2px solid var(--zafiro); transition: 0.3s; }
+        .btn-elite:hover { background: transparent; color: var(--zafiro); }
     </style>
 </head>
 <body>
-    <nav class="navbar"><h2 style="color:var(--dorado); font-family:'Cinzel'; margin:0; letter-spacing: 4px;">EXCLUSIVE SESSION</h2></nav>
-    <div class="hero"><h1>EXCLUSIVE SESSION</h1></div>
-    <div class="container py-5 text-center">
-        <h2 class="section-title">PORTAFOLIO ELITE</h2>
-        <div id="galeria-fotos" class="row mt-5"></div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#" style="font-family:'Cinzel'; color:var(--champagne); font-weight:bold;">EXCLUSIVE SESSION</a>
+        <div class="collapse navbar-collapse justify-content-end">
+            <div class="navbar-nav">
+                <a class="nav-link mx-3" href="#servicios">SERVICIOS</a>
+                <a class="nav-link mx-3" href="#galeria">PORTAFOLIO</a>
+                <a class="nav-link mx-3" href="#contacto">CONTACTO</a>
+            </div>
+        </div>
     </div>
-    <script>
-        fetch("https://api.github.com/repos/exclusive-session/exclusive-session.github.io/contents/fotos")
-        .then(res => res.json()).then(data => {
-            const gal = document.getElementById("galeria-fotos");
-            data.forEach(f => {
-                if(f.name.match(/\.(jpg|jpeg|png|webp)$/i)) {
-                    gal.innerHTML += `<div class="col-md-4 col-lg-3"><div class="gallery-item"><img src="fotos/${f.name}" class="img-fluid" style="width:100%; height:300px; object-fit:cover;"></div></div>`;
-                }
-            });
+</nav>
+
+<section class="hero">
+    <div>
+        <h1 class="display-1">EXCLUSIVE SESSION</h1>
+        <p class="fs-4">ARTE PERSONALIZADO AL MÁS ALTO NIVEL</p>
+        <a href="#contacto" class="btn btn-elite mt-4">AGENDAR CITA VIP</a>
+    </div>
+</section>
+
+<div class="container py-5 mt-5" id="servicios">
+    <div class="row text-center">
+        <div class="col-md-4">
+            <i class="fas fa-paint-brush fa-3x mb-3" style="color:var(--champagne)"></i>
+            <h4>Diseño Custom</h4>
+            <p>Creamos piezas únicas que cuentan tu historia.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="fas fa-gem fa-3x mb-3" style="color:var(--champagne)"></i>
+            <h4>Materiales Premium</h4>
+            <p>Tintas de la mejor calidad y máxima higiene.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="fas fa-award fa-3x mb-3" style="color:var(--champagne)"></i>
+            <h4>Artistas Pro</h4>
+            <p>Especialistas en diversos estilos artísticos.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 text-center" id="galeria">
+    <h2 class="section-title">PORTAFOLIO ELITE</h2>
+    <div id="galeria-fotos" class="row g-4 mt-4">
+        </div>
+</div>
+
+<section id="contacto" class="py-5 text-center" style="background:var(--platinum)">
+    <div class="container">
+        <h2 class="section-title">¿LISTO PARA TU PRÓXIMA PIEZA?</h2>
+        <p class="fs-5 mb-5">Hablemos por WhatsApp y diseñemos algo increíble juntos.</p>
+        <a href="https://wa.me/TU_NUMERO" class="btn btn-elite btn-lg px-5">ENVIAR MENSAJE DIRECTO</a>
+    </div>
+</section>
+
+<a href="https://wa.me/TU_NUMERO" class="ws-float"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+    fetch("https://api.github.com/repos/exclusive-session/exclusive-session.github.io/contents/fotos")
+    .then(r => r.json()).then(data => {
+        const gal = document.getElementById("galeria-fotos");
+        data.forEach(f => {
+            if(f.name.match(/\.(jpg|jpeg|png|webp)$/i)) {
+                gal.innerHTML += `<div class="col-md-4"><div class="card border-0 shadow-sm"><img src="fotos/${f.name}" class="card-img-top" style="height:350px; object-fit:cover;"></div></div>`;
+            }
         });
-    </script>
+    });
+</script>
 </body>
 </html>
