@@ -39,6 +39,7 @@
             <p style="font-size: 1.2rem;">📍 <strong>Dirección:</strong> 895 Fairmont Pl, Bronx, NY 10460, EE.UU.</p>
         </div>
 
+<h2 class="section-title">Galería de Trabajos</h2><div id="galeria-fotos" class="row g-3 px-4 mb-5"></div>
         <h2 id="videos" class="section-title">Nuestros Trabajos</h2>
         <div class="row">
             <div class="col-md-6 mb-4">
@@ -138,5 +139,6 @@
         CHAT V.I.P / COTIZAR 📲
     </a>
 
+<script>const listaFotos = ["foto1.jpg", "foto2.jpg"]; const contenedor = document.getElementById("galeria-fotos"); listaFotos.forEach(foto => { contenedor.innerHTML += `<div class="col-6 col-md-3"><div class="card-custom p-1"><img src="fotos/${foto}" class="img-fluid" style="height:200px; width:100%; object-fit:cover;"></div></div>`; });</script>
 </body>
 </html>
